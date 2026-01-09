@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">معلومات الطالب - خالد موسى حسين محمد</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            transition: all 0.3s ease;
+        }
+        
+        body[dir="ltr"] {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #2c3e50;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .lang-toggle {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        body[dir="rtl"] .lang-toggle {
+            left: auto;
+            right: 20px;
+        }
+        
+        .student-info {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+        }
+        
+        .info-section {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .info-section:last-child {
+            border-bottom: none;
+        }
+        
+        .info-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+        
+        .info-content {
+            font-size: 17px;
+            margin-bottom: 5px;
+            padding-right: 10px;
+        }
+        
+        body[dir="ltr"] .info-content {
+            padding-right: 0;
+            padding-left: 10px;
+        }
+        
+        .permission-allowed {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            border-right: 5px solid #28a745;
+            margin: 25px 0;
+            font-weight: bold;
+            font-size: 18px;
+            text-align: center;
+        }
+        
+        body[dir="ltr"] .permission-allowed {
+            border-right: none;
+            border-left: 5px solid #28a745;
+        }
+        
+        .permission-denied {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            border-right: 5px solid #dc3545;
+            margin: 25px 0;
+            font-weight: bold;
+            font-size: 18px;
+            text-align: center;
+        }
+        
+        body[dir="ltr"] .permission-denied {
+            border-right: none;
+            border-left: 5px solid #dc3545;
+        }
+        
+        .installments-title {
+            font-size: 22px;
+            color: #2c3e50;
+            margin: 30px 0 15px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+        
+        .installments-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            background-color: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .installments-table th {
+            background-color: #2c3e50;
+            color: white;
+            padding: 18px;
+            text-align: right;
+            font-size: 17px;
+        }
+        
+        body[dir="ltr"] .installments-table th {
+            text-align: left;
+        }
+        
+        .installments-table td {
+            padding: 15px 18px;
+            border-bottom: 1px solid #eee;
+            text-align: right;
+            font-size: 16px;
+        }
+        
+        body[dir="ltr"] .installments-table td {
+            text-align: left;
+        }
+        
+        .installments-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .installments-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .currency {
+            font-weight: bold;
+            color: #27ae60;
+        }
+        
+        .amount {
+            font-weight: bold;
+            color: #c0392b;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ccc;
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        
+        .student-name {
+            font-size: 24px;
+            color: #2c3e50;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-align: center;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+            
+            .student-info {
+                padding: 20px;
+            }
+            
+            .installments-table th,
+            .installments-table td {
+                padding: 12px 10px;
+                font-size: 14px;
+            }
+            
+            .lang-toggle {
+                position: relative;
+                top: 0;
+                left: 0;
+                margin-bottom: 15px;
+            }
+            
+            body[dir="rtl"] .lang-toggle {
+                right: 0;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body dir="rtl">
+    <button class="lang-toggle" id="langToggle">English</button>
+    
+    <div class="header">
+        <h1 id="header-title">معلومات الطالب</h1>
+    </div>
+    
+    <div class="student-name" id="student-name">خالد موسى حسين محمد</div>
+    
+    <div class="student-info">
+        <div class="info-section">
+            <div class="info-title" id="name-label">الاسم:</div>
+            <div class="info-content">خالد موسى حسين محمد</div>
+        </div>
+        
+        <div class="info-section">
+            <div class="info-title" id="program-label">البرنامج:</div>
+            <div class="info-content">بكالوريوس تكنولوجيا المعلومات</div>
+        </div>
+        
+        <div class="info-section">
+            <div class="info-title" id="batch-label">الدفعة:</div>
+            <div class="info-content">AB/0646/2023/ITIB</div>
+        </div>
+        
+        <div class="info-section">
+            <div class="info-title" id="level-label">المستوى:</div>
+            <div class="info-content">الثاني</div>
+        </div>
+        
+        <div class="info-section">
+            <div class="info-title" id="email-label">البريد الإلكتروني للطالب:</div>
+            <div class="info-content">khaled.2021itib0190@ust.edu.sd</div>
+        </div>
+        
+        <div class="info-section">
+            <div class="info-title" id="location-label">الموقع:</div>
+            <div class="info-content">السودان - أم درمان</div>
+        </div>
+        
+        <div class="permission-allowed" id="permission-text">
+            ✓ مسموح بالدخول
+        </div>
+    </div>
+    
+    <h2 class="installments-title" id="installments-title">الأقساط المطلوبة</h2>
+    
+    <table class="installments-table">
+        <thead>
+            <tr>
+                <th id="date-header">التاريخ</th>
+                <th id="service-header">الخدمة</th>
+                <th id="currency-header">العملة</th>
+                <th id="amount-header">المبلغ</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>10-12-2025</td>
+                <td>[رسوم الدراسة] رسوم الدراسة</td>
+                <td class="currency">SDG</td>
+                <td class="amount">225,000.00</td>
+            </tr>
+            <tr>
+                <td>15-01-2026</td>
+                <td>[رسوم المكتبة] رسوم المكتبة</td>
+                <td class="currency">SDG</td>
+                <td class="amount">15,000.00</td>
+            </tr>
+            <tr>
+                <td>20-02-2026</td>
+                <td>[رسوم المختبر] رسوم المختبر</td>
+                <td class="currency">SDG</td>
+                <td class="amount">35,000.00</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <div class="footer">
+        <p id="footer-text">© 2025 - نظام معلومات الطلاب - جامعة العلوم والتكنولوجيا</p>
+    </div>
+
+    <script>
+        // تحديد اللغة الافتراضية بناءً على لغة المتصفح
+        const browserLang = navigator.language || navigator.userLanguage;
+        let isArabic = browserLang.startsWith('ar');
+        
+        // نص باللغتين
+        const translations = {
+            ar: {
+                title: "معلومات الطالب - خالد موسى حسين محمد",
+                header: "معلومات الطالب",
+                nameLabel: "الاسم:",
+                programLabel: "البرنامج:",
+                batchLabel: "الدفعة:",
+                levelLabel: "المستوى:",
+                emailLabel: "البريد الإلكتروني للطالب:",
+                locationLabel: "الموقع:",
+                permissionText: "✓ مسموح بالدخول",
+                installmentsTitle: "الأقساط المطلوبة",
+                dateHeader: "التاريخ",
+                serviceHeader: "الخدمة",
+                currencyHeader: "العملة",
+                amountHeader: "المبلغ",
+                footerText: "© 2025 - نظام معلومات الطلاب - جامعة العلوم والتكنولوجيا",
+                toggleButton: "English",
+                studentName: "خالد موسى حسين محمد",
+                program: "بكالوريوس تكنولوجيا المعلومات",
+                level: "الثاني",
+                location: "السودان - أم درمان"
+            },
+            en: {
+                title: "Student Information - Khalid Musa Hussein Mohammed",
+                header: "Student Information",
+                nameLabel: "Name:",
+                programLabel: "Program:",
+                batchLabel: "Batch:",
+                levelLabel: "Level:",
+                emailLabel: "Student E-mail:",
+                locationLabel: "Location:",
+                permissionText: "✓ Allowed to enter",
+                installmentsTitle: "Installments to Pay",
+                dateHeader: "Date",
+                serviceHeader: "Service",
+                currencyHeader: "Currency",
+                amountHeader: "Amount",
+                footerText: "© 2025 - Student Information System - University of Science and Technology",
+                toggleButton: "العربية",
+                studentName: "Khalid Musa Hussein Mohammed",
+                program: "Information Technology Bachelor",
+                level: "Two",
+                location: "Sudan - Omdurman"
+            }
+        };
+        
+        // عناصر DOM
+        const langToggle = document.getElementById('langToggle');
+        const pageTitle = document.getElementById('page-title');
+        const headerTitle = document.getElementById('header-title');
+        const studentName = document.getElementById('student-name');
+        const nameLabel = document.getElementById('name-label');
+        const programLabel = document.getElementById('program-label');
+        const batchLabel = document.getElementById('batch-label');
+        const levelLabel = document.getElementById('level-label');
+        const emailLabel = document.getElementById('email-label');
+        const locationLabel = document.getElementById('location-label');
+        const permissionText = document.getElementById('permission-text');
+        const installmentsTitle = document.getElementById('installments-title');
+        const dateHeader = document.getElementById('date-header');
+        const serviceHeader = document.getElementById('service-header');
+        const currencyHeader = document.getElementById('currency-header');
+        const amountHeader = document.getElementById('amount-header');
+        const footerText = document.getElementById('footer-text');
+        
+        // عناصر المحتوى الذي سيتم تغييره
+        const programContent = document.querySelector('.info-section:nth-child(2) .info-content');
+        const levelContent = document.querySelector('.info-section:nth-child(4) .info-content');
+        const locationContent = document.querySelector('.info-section:nth-child(6) .info-content');
+        
+        // تطبيق اللغة
+        function applyLanguage(lang) {
+            const t = translations[lang];
+            isArabic = (lang === 'ar');
+            
+            // تغيير اتجاه الصفحة
+            document.body.dir = isArabic ? 'rtl' : 'ltr';
+            
+            // تحديث النصوص
+            pageTitle.textContent = t.title;
+            headerTitle.textContent = t.header;
+            studentName.textContent = t.studentName;
+            nameLabel.textContent = t.nameLabel;
+            programLabel.textContent = t.programLabel;
+            programContent.textContent = t.program;
+            batchLabel.textContent = t.batchLabel;
+            levelLabel.textContent = t.levelLabel;
+            levelContent.textContent = t.level;
+            emailLabel.textContent = t.emailLabel;
+            locationLabel.textContent = t.locationLabel;
+            locationContent.textContent = t.location;
+            permissionText.textContent = t.permissionText;
+            installmentsTitle.textContent = t.installmentsTitle;
+            dateHeader.textContent = t.dateHeader;
+            serviceHeader.textContent = t.serviceHeader;
+            currencyHeader.textContent = t.currencyHeader;
+            amountHeader.textContent = t.amountHeader;
+            footerText.textContent = t.footerText;
+            langToggle.textContent = t.toggleButton;
+            
+            // تغيير عنوان الصفحة
+            document.title = t.title;
+        }
+        
+        // تطبيق اللغة الافتراضية
+        applyLanguage(isArabic ? 'ar' : 'en');
+        
+        // تبديل اللغة عند النقر على الزر
+        langToggle.addEventListener('click', function() {
+            const newLang = isArabic ? 'en' : 'ar';
+            applyLanguage(newLang);
+        });
+        
+        // كشف تغيير لغة المتصفح تلقائياً (اختياري)
+        window.addEventListener('languagechange', function() {
+            const newBrowserLang = navigator.language || navigator.userLanguage;
+            const newIsArabic = newBrowserLang.startsWith('ar');
+            applyLanguage(newIsArabic ? 'ar' : 'en');
+        });
+    </script>
+</body>
+</html>
